@@ -1,0 +1,13 @@
+{
+  "name": "riftwake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "逆潮 · RIFTWAKE — an original cinematic 3D browser flight-action game",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "package": "python tools/package.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.4"
+  }
+}
