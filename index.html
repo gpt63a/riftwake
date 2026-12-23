@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#081522"><meta name="description" content="驾驶白隼战机，穿过风暴海岸，迎击深海王冠。单人 3D 空战游戏，支持键盘、鼠标和触屏。">
+<title>逆潮 · RIFTWAKE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fb5029' d='M0 9L28 18 32 6 36 18 64 9 32 59Z'/%3E%3Cpath d='M10 20L32 47 54 20 32 32Z' fill='white'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+<!--LICENSES-->
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" id="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wings" viewBox="0 0 60 46"><path fill="currentColor" d="M0 5 23 12 27 21 7 14ZM60 5 37 12 33 21 53 14ZM10 18 26 24 30 34 34 24 50 18 30 44Z"/><path fill="#ff5634" d="M30 0 37 9 30 28 23 9Z"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="manual" viewBox="0 0 24 24"><path d="M2 5h5q5 0 5 3 0-3 5-3h5v13h-5q-5 0-5 3 0-3-5-3H2zM12 8v12"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M12 1 14 4 14.6 9 23 15v2l-8.7-2.4-.4 4.7 2.5 2v1L12 21l-4.4 1.3v-1l2.5-2-.4-4.7L1 17v-2l8.4-6L10 4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="sourcecode" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="evasion" viewBox="0 0 24 24"><path d="M3 14c-1.4-4 2-8 9-8 5.8 0 10 3 10 6s-4 6-10 6H7m4-4-4 4 4 4"/><path d="m7 12 5-3 5 3-5-1Z"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.4 0 3 14h8l-1 10 11-14h-8z"/></symbol>
+</defs></svg>
+<main id="stage" data-view="boot">
+<canvas id="ocean" aria-label="逆潮 3D 空战场景"></canvas><div id="shade"></div><canvas id="instruments" aria-hidden="true"></canvas>
+<section id="loading" class="middle"><svg class="brand"><use href="#wings"/></svg><b id="boot-text">准备起飞</b><i></i><button id="reload" hidden>重新加载</button></section>
+<header><div id="unit"><svg class="brand"><use href="#wings"/></svg><div><b>第七航空队</b><small>7TH AIR WING</small></div></div>
+<div id="toolbar"><button id="sound" aria-label="关闭声音" title="声音 M"><svg><use href="#speaker"/></svg></button><button id="fullscreen" aria-label="全屏" title="全屏 F"><svg><use href="#expand"/></svg></button><button id="pause" title="暂停 Esc" aria-label="暂停"><svg><use href="#pauseicon"/></svg></button></div></header>
+<section id="hangar" aria-label="主菜单">
+<div id="wordmark">
+<svg viewBox="0 0 386 157" role="img" aria-label="逆潮" id="titlepic">
+<g fill="currentColor" transform="translate(30,2) skewX(-11)">
+<path d="M4 4 42 17 42 39 4 25ZM1 50H42V117L59 127H166L158 149H51L30 136 0 151V127L18 116V72H1Z"/>
+<path d="M57 1H82L94 24H68ZM128 1H156L139 24H115ZM48 27H164L157 47H47ZM55 55H77V80H132V55H154V99H109L94 120H61L81 99H55Z"/>
+<path d="M95 45H119L113 86 103 100 78 105 89 83Z"/>
+<path d="M187 3 224 15V36L187 23ZM185 47 219 55V76L185 68ZM197 85H220L204 148H177Z"/>
+<path fill-rule="evenodd" d="M245 0H267V15H289V32H267V40H287V103H267V111H288V129H267V150H245V129H221V111H245V103H225V40H245V32H222V15H245ZM244 55V64H268V55ZM244 78V87H268V78Z"/>
+<path fill-rule="evenodd" d="M294 6H354V135L343 149H315L320 130H333V102H312L303 149H279L291 103 294 73ZM314 24V45H333V24ZM314 63 313 84H333V63Z"/>
+</g></svg>
+<div class="latin"><i></i><span>RIFTWAKE</span><i></i></div></div>
+<nav><button id="start" class="primary"><span class="play"></span>开始行动<svg><use href="#next"/></svg></button>
+<div id="minor"><button id="fleet"><svg><use href="#plane"/></svg>战机机库</button><span></span><button id="help"><svg><use href="#manual"/></svg>操作指南</button></div><button id="modes" aria-label="选择战役与游戏模式">出击模式　·　五章战役 / 王牌 / 无尽</button></nav>
+</section>
+<div id="home-foot"><div id="record">最佳战绩 <b>—</b></div><div class="published"><a href="./Riftwake-source.zip" download><svg><use href="#sourcecode"/></svg>开源代码</a><a href="./Riftwake-offline.zip" download><svg><use href="#download"/></svg>离线版</a></div></div>
+<section id="showcase"><button class="back-home" id="exit-fleet"><svg><use href="#back"/></svg>返回</button>
+<div id="paint"><p class="eyebrow">VF - 07　/　舰载截击机</p><h2>白隼</h2><div class="liveries"><button data-skin="0" aria-label="极昼白"></button><button data-skin="1" aria-label="黑金战隼"></button><button data-skin="2" aria-label="深海蓝"></button><strong id="paint-name">极昼白</strong></div><p>拖动旋转战机　·　选择涂装即可装备</p></div></section>
+<section id="hud"><div class="flight-actions"><button id="roll" aria-label="翻滚"><svg><use href="#evasion"/></svg><span>翻滚</span><kbd>空格</kbd></button><button id="burst" aria-label="脉冲"><svg><use href="#pulse"/></svg><span>脉冲</span><kbd>E</kbd></button></div></section>
+<div id="panel" hidden><section role="dialog" aria-modal="true" aria-labelledby="panel-title" class="dialog"><div id="panel-info"></div><div id="choices"></div></section></div>
+<noscript>请在开启 JavaScript 和 WebGL 2 的浏览器中运行《逆潮》。</noscript>
+</main><script>/*GAME*/</script></body></html>
