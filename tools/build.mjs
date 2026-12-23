@@ -1,0 +1,12 @@
+import { readFileSync,writeFileSync,mkdirSync,existsSync } from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const output=join(root,'dist'); mkdirSync(output,{recursive:true});
+const text=p=>readFileSync(join(root,p),'utf8').trimEnd();
+const bundle=execFileSync(process.env.ESBUILD || 'esbuild'+(process.platform==='win32'?'.exe':''),['src/main.js','--bundle','--minify','--target=es2020','--alias:three=./vendor/three.module.min.js','--loader:.webp=dataurl','--legal-comments=inline','--charset=utf8'],{cwd:root,encoding:'utf8',maxBuffer:10000000});
+const content=text('index.html').replace('/*STYLE*/',()=>text('src/style.css')).replace('/*GAME*/',()=>bundle.replaceAll('</script>','<\\/script>')).replace('<!--LICENSES-->',()=>`<!--\n${text('LICENSE')}\n${text('vendor/THREE-LICENSE.txt')}\n-->`);
+writeFileSync(join(output,'Riftwake.html'),content);
+writeFileSync(join(output,'index.html'),content.replace('<body>','<body data-public="yes">'));
+console.log(`Riftwake: self-contained HTML ${(Buffer.byteLength(content)/1024).toFixed()} KiB`);
